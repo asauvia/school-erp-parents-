@@ -1,32 +1,33 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sizer/sizer.dart';
 
 class AppTextStyles {
   static TextStyle get h1 => GoogleFonts.outfit(
-        fontSize: 18.sp,
+        fontSize: kIsWeb ? 16.sp : 18.sp,
         fontWeight: FontWeight.bold,
         letterSpacing: -0.5,
       );
 
   static TextStyle get h2 => GoogleFonts.outfit(
-        fontSize: 17.sp,
+        fontSize: kIsWeb ? 15.5.sp : 17.sp,
         fontWeight: FontWeight.bold,
         letterSpacing: -0.5,
       );
 
   static TextStyle get h3 => GoogleFonts.outfit(
-        fontSize: 16.sp,
+        fontSize: kIsWeb ? 15.sp : 16.sp,
         fontWeight: FontWeight.w600,
       );
 
   static TextStyle get titleLarge => GoogleFonts.inter(
-        fontSize: 16.sp,
+        fontSize: kIsWeb ? 15.sp : 16.sp,
         fontWeight: FontWeight.w600,
       );
 
   static TextStyle get bodyLarge => GoogleFonts.inter(
-        fontSize: 15.sp,
+        fontSize: kIsWeb ? 14.5.sp : 15.sp,
         fontWeight: FontWeight.normal,
       );
 
@@ -41,12 +42,12 @@ class AppTextStyles {
       );
 
   static TextStyle get labelMedium => GoogleFonts.inter(
-        fontSize: 12.sp,
+        fontSize: kIsWeb ? 13.sp : 12.sp,
         fontWeight: FontWeight.w500,
       );
 
   static TextStyle get caption => GoogleFonts.inter(
-        fontSize: 12.sp,
+        fontSize: kIsWeb ? 13.sp : 12.sp,
         fontWeight: FontWeight.normal,
       );
 }
