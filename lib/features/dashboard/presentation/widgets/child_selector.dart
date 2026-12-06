@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/widgets/parent_avatar.dart';
 import '../../../children/presentation/bloc/child_cubit.dart';
 
 class ChildSelector extends StatelessWidget {
@@ -55,9 +56,10 @@ class ChildSelector extends StatelessWidget {
                         ),
                         child: Row(
                           children: [
-                            CircleAvatar(
+                            ParentAvatar(
+                              imageUrl: child.profileImage,
+                              name: child.name,
                               radius: 22,
-                              backgroundImage: NetworkImage(child.profileImage),
                             ),
                             const SizedBox(width: AppSpacing.xs),
                             Column(

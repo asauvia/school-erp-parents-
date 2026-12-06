@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/widgets/parent_avatar.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/utils/validators.dart';
@@ -67,9 +68,10 @@ class _ProfilePageState extends State<ProfilePage> {
               child: Column(
                 children: [
                   const SizedBox(height: AppSpacing.md),
-                  CircleAvatar(
+                  ParentAvatar(
+                    imageUrl: parent.profileImage,
+                    name: parent.name,
                     radius: 50,
-                    backgroundImage: NetworkImage(parent.profileImage),
                   ),
                   const SizedBox(height: AppSpacing.md),
                   Text(parent.name, style: AppTextStyles.h2),

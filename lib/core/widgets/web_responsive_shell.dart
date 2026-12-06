@@ -7,6 +7,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_radius.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
+import 'parent_avatar.dart';
 
 class _NavItem {
   final String label;
@@ -241,9 +242,10 @@ class WebResponsiveShell extends StatelessWidget {
                       ),
                       child: Row(
                         children: [
-                          CircleAvatar(
+                          ParentAvatar(
+                            imageUrl: user.profileImage,
+                            name: user.name,
                             radius: 18,
-                            backgroundImage: NetworkImage(user.profileImage),
                           ),
                           const SizedBox(width: 10),
                           Expanded(

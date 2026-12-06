@@ -7,6 +7,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/theme/app_radius.dart';
+import '../../../../core/widgets/parent_avatar.dart';
 import '../../../auth/presentation/bloc/auth_cubit.dart';
 import '../../../notifications/presentation/bloc/notification_cubit.dart';
 
@@ -55,9 +56,11 @@ class ParentHeader extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  CircleAvatar(
+                  ParentAvatar(
+                    imageUrl: parent.profileImage,
+                    name: parent.name,
                     radius: 28,
-                    backgroundImage: NetworkImage(parent.profileImage),
+                    backgroundColor: Colors.white.withValues(alpha: 0.2),
                   ),
                   const SizedBox(width: AppSpacing.md),
                   Expanded(
