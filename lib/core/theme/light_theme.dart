@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'app_colors.dart';
 import 'app_text_styles.dart';
 
-final ThemeData lightTheme = ThemeData(
+ThemeData get lightTheme => ThemeData(
   useMaterial3: true,
   brightness: Brightness.light,
   primaryColor: AppColors.primary,
