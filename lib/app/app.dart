@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:sizer/sizer.dart';
 import '../core/theme/app_theme.dart';
 import 'router/app_router.dart';
 import 'di/dependency_injection.dart';
@@ -42,13 +43,17 @@ class ParentApp extends StatelessWidget {
       ],
       child: BlocBuilder<ThemeCubit, ThemeMode>(
         builder: (context, themeMode) {
-          return MaterialApp.router(
-            title: 'School ERP Parent',
-            debugShowCheckedModeBanner: false,
-            theme: AppTheme.light,
-            darkTheme: AppTheme.dark,
-            themeMode: themeMode,
-            routerConfig: appRouter,
+          return Sizer(
+            builder: (context, orientation, screenType) {
+              return MaterialApp.router(
+                title: 'School ERP Parent',
+                debugShowCheckedModeBanner: false,
+                theme: AppTheme.light,
+                darkTheme: AppTheme.dark,
+                themeMode: themeMode,
+                routerConfig: appRouter,
+              );
+            },
           );
         },
       ),

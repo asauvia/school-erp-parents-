@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 // Route Paths & Guards
 import 'route_paths.dart';
 import 'route_guards.dart';
+import '../../core/widgets/web_responsive_shell.dart';
 
 // Pages
 import '../../features/auth/presentation/pages/splash_page.dart';
@@ -36,45 +37,50 @@ final GoRouter appRouter = GoRouter(
       path: RoutePaths.forgotPassword,
       builder: (context, state) => const ForgotPasswordPage(),
     ),
-    GoRoute(
-      path: RoutePaths.dashboard,
-      builder: (context, state) => const ParentDashboardPage(),
-    ),
-    GoRoute(
-      path: RoutePaths.attendance,
-      builder: (context, state) => const AttendancePage(),
-    ),
-    GoRoute(
-      path: RoutePaths.homework,
-      builder: (context, state) => const HomeworkPage(),
-    ),
-    GoRoute(
-      path: RoutePaths.exams,
-      builder: (context, state) => const ExamsPage(),
-    ),
-    GoRoute(
-      path: RoutePaths.marks,
-      builder: (context, state) => const MarksPage(),
-    ),
-    GoRoute(
-      path: RoutePaths.fees,
-      builder: (context, state) => const FeesPage(),
-    ),
-    GoRoute(
-      path: RoutePaths.notices,
-      builder: (context, state) => const NoticesPage(),
-    ),
-    GoRoute(
-      path: RoutePaths.leave,
-      builder: (context, state) => const LeavePage(),
-    ),
-    GoRoute(
-      path: RoutePaths.profile,
-      builder: (context, state) => const ProfilePage(),
-    ),
-    GoRoute(
-      path: RoutePaths.chatbot,
-      builder: (context, state) => const ChatbotPage(),
+    ShellRoute(
+      builder: (context, state, child) => WebResponsiveShell(child: child),
+      routes: [
+        GoRoute(
+          path: RoutePaths.dashboard,
+          builder: (context, state) => const ParentDashboardPage(),
+        ),
+        GoRoute(
+          path: RoutePaths.attendance,
+          builder: (context, state) => const AttendancePage(),
+        ),
+        GoRoute(
+          path: RoutePaths.homework,
+          builder: (context, state) => const HomeworkPage(),
+        ),
+        GoRoute(
+          path: RoutePaths.exams,
+          builder: (context, state) => const ExamsPage(),
+        ),
+        GoRoute(
+          path: RoutePaths.marks,
+          builder: (context, state) => const MarksPage(),
+        ),
+        GoRoute(
+          path: RoutePaths.fees,
+          builder: (context, state) => const FeesPage(),
+        ),
+        GoRoute(
+          path: RoutePaths.notices,
+          builder: (context, state) => const NoticesPage(),
+        ),
+        GoRoute(
+          path: RoutePaths.leave,
+          builder: (context, state) => const LeavePage(),
+        ),
+        GoRoute(
+          path: RoutePaths.profile,
+          builder: (context, state) => const ProfilePage(),
+        ),
+        GoRoute(
+          path: RoutePaths.chatbot,
+          builder: (context, state) => const ChatbotPage(),
+        ),
+      ],
     ),
   ],
 );

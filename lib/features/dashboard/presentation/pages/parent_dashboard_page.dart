@@ -75,6 +75,10 @@ class _ParentDashboardPageState extends State<ParentDashboardPage> {
 
               if (state is ChildLoaded) {
                 final child = state.selectedChild;
+                final screenWidth = MediaQuery.of(context).size.width;
+                final isWideDesktop = screenWidth >= 1150;
+                final isDesktop = screenWidth >= 900;
+                final crossAxisCount = isWideDesktop ? 4 : 2;
 
                 return RefreshIndicator(
                   onRefresh: () async {
@@ -95,31 +99,45 @@ class _ParentDashboardPageState extends State<ParentDashboardPage> {
                           child: ChildSelector(),
                         ),
 
-                        // Summary metrics list
+                        // Summary metrics (3-column row on wide desktop, stacked on narrower screens)
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-                          child: Column(
-                            children: [
-                              AttendanceSummaryCard(child: child),
-                              const SizedBox(height: AppSpacing.xs),
-                              HomeworkSummaryCard(child: child),
-                              const SizedBox(height: AppSpacing.xs),
-                              FeeSummaryCard(child: child),
-                              const SizedBox(height: AppSpacing.lg),
-                            ],
-                          ),
+                          child: isWideDesktop
+                              ? Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Expanded(child: AttendanceSummaryCard(child: child)),
+                                    const SizedBox(width: AppSpacing.md),
+                                    Expanded(child: HomeworkSummaryCard(child: child)),
+                                    const SizedBox(width: AppSpacing.md),
+                                    Expanded(child: FeeSummaryCard(child: child)),
+                                  ],
+                                )
+                              : Column(
+                                  children: [
+                                    AttendanceSummaryCard(child: child),
+                                    const SizedBox(height: AppSpacing.xs),
+                                    HomeworkSummaryCard(child: child),
+                                    const SizedBox(height: AppSpacing.xs),
+                                    FeeSummaryCard(child: child),
+                                  ],
+                                ),
                         ),
+                        const SizedBox(height: AppSpacing.lg),
 
                         // Quick features actions grid
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-                          child: GridView.count(
+                          child: GridView(
                             shrinkWrap: true,
                             physics: const NeverScrollableScrollPhysics(),
-                            crossAxisCount: 2,
-                            crossAxisSpacing: AppSpacing.md,
-                            mainAxisSpacing: AppSpacing.md,
-                            childAspectRatio: 1.4,
+                            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: crossAxisCount,
+                              crossAxisSpacing: AppSpacing.md,
+                              mainAxisSpacing: AppSpacing.md,
+                              mainAxisExtent: isDesktop ? 120 : null,
+                              childAspectRatio: isDesktop ? 1.5 : 1.4,
+                            ),
                             children: [
                               _buildQuickAction(
                                 context,

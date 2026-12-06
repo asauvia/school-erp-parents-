@@ -16,6 +16,7 @@ class ParentHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final double statusBarHeight = MediaQuery.of(context).padding.top;
+    final bool isDesktop = MediaQuery.of(context).size.width >= 900;
 
     return BlocBuilder<AuthCubit, AuthState>(
       builder: (context, authState) {
@@ -29,18 +30,28 @@ class ParentHeader extends StatelessWidget {
               statusBarBrightness: Brightness.dark,
             ),
             child: Container(
+              margin: isDesktop ? const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, 0) : EdgeInsets.zero,
               padding: EdgeInsets.only(
-                left: AppSpacing.md,
-                right: AppSpacing.md,
-                bottom: AppSpacing.md,
-                top: statusBarHeight + AppSpacing.md,
+                left: isDesktop ? AppSpacing.lg : AppSpacing.md,
+                right: isDesktop ? AppSpacing.lg : AppSpacing.md,
+                bottom: isDesktop ? AppSpacing.lg : AppSpacing.md,
+                top: isDesktop ? AppSpacing.lg : statusBarHeight + AppSpacing.md,
               ),
               decoration: BoxDecoration(
-                color: AppColors.primary,
-                borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(AppRadius.xl),
-                  bottomRight: Radius.circular(AppRadius.xl),
-                ),
+                color: isDesktop ? null : AppColors.primary,
+                gradient: isDesktop
+                    ? const LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [AppColors.primaryDark, AppColors.primary],
+                      )
+                    : null,
+                borderRadius: isDesktop
+                    ? BorderRadius.circular(AppRadius.xl)
+                    : BorderRadius.only(
+                        bottomLeft: Radius.circular(AppRadius.xl),
+                        bottomRight: Radius.circular(AppRadius.xl),
+                      ),
               ),
               child: Row(
                 children: [
