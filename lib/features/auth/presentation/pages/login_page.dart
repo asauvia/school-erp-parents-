@@ -33,9 +33,9 @@ class _LoginPageState extends State<LoginPage> {
   void _onLoginPressed() {
     if (_formKey.currentState?.validate() ?? false) {
       context.read<AuthCubit>().login(
-            _emailController.text.trim(),
-            _passwordController.text,
-          );
+        _emailController.text.trim(),
+        _passwordController.text,
+      );
     }
   }
 
@@ -44,7 +44,11 @@ class _LoginPageState extends State<LoginPage> {
     _passwordController.text = 'password123';
   }
 
-  Widget _buildLoginForm(BuildContext context, bool isLoading, {bool isDesktop = false}) {
+  Widget _buildLoginForm(
+    BuildContext context,
+    bool isLoading, {
+    bool isDesktop = false,
+  }) {
     return Form(
       key: _formKey,
       child: Column(
@@ -60,10 +64,7 @@ class _LoginPageState extends State<LoginPage> {
             ),
             const SizedBox(height: AppSpacing.lg),
           ],
-          Text(
-            'Welcome Back',
-            style: AppTextStyles.h1,
-          ),
+          Text('Welcome Back', style: AppTextStyles.h1),
           const SizedBox(height: AppSpacing.xxs),
           Text(
             'Sign in to access your child\'s school records',
@@ -135,7 +136,12 @@ class _LoginPageState extends State<LoginPage> {
                         valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
                       ),
                     )
-                  : Text('Sign In', style: AppTextStyles.labelLarge.copyWith(color: Colors.white)),
+                  : Text(
+                      'Sign In',
+                      style: AppTextStyles.labelLarge.copyWith(
+                        color: Colors.white,
+                      ),
+                    ),
             ),
           ),
           const SizedBox(height: AppSpacing.xl),
@@ -145,11 +151,16 @@ class _LoginPageState extends State<LoginPage> {
                     borderRadius: BorderRadius.circular(AppRadius.md),
                     onTap: _fillDemoCredentials,
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 10,
+                      ),
                       decoration: BoxDecoration(
                         color: AppColors.primary.withValues(alpha: 0.06),
                         borderRadius: BorderRadius.circular(AppRadius.md),
-                        border: Border.all(color: AppColors.primary.withValues(alpha: 0.2)),
+                        border: Border.all(
+                          color: AppColors.primary.withValues(alpha: 0.2),
+                        ),
                       ),
                       child: Column(
                         children: [
@@ -277,7 +288,7 @@ class _LoginPageState extends State<LoginPage> {
                           ),
                           const SizedBox(width: 14),
                           Text(
-                            'VidyaOne Parents',
+                            'VidyaOne Sphere Parents',
                             style: AppTextStyles.titleLarge.copyWith(
                               color: Colors.white,
                               fontWeight: FontWeight.bold,
@@ -302,9 +313,18 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                       ),
                       const SizedBox(height: 36),
-                      _buildHeroFeature(Icons.fact_check_rounded, 'Real-time daily attendance updates'),
-                      _buildHeroFeature(Icons.assignment_turned_in_rounded, 'Homework, exams & digital report cards'),
-                      _buildHeroFeature(Icons.account_balance_wallet_rounded, 'Instant fee status & online receipts'),
+                      _buildHeroFeature(
+                        Icons.fact_check_rounded,
+                        'Real-time daily attendance updates',
+                      ),
+                      _buildHeroFeature(
+                        Icons.assignment_turned_in_rounded,
+                        'Homework, exams & digital report cards',
+                      ),
+                      _buildHeroFeature(
+                        Icons.account_balance_wallet_rounded,
+                        'Instant fee status & online receipts',
+                      ),
                     ],
                   ),
                 ),
@@ -334,7 +354,11 @@ class _LoginPageState extends State<LoginPage> {
                               ),
                             ],
                           ),
-                          child: _buildLoginForm(context, isLoading, isDesktop: true),
+                          child: _buildLoginForm(
+                            context,
+                            isLoading,
+                            isDesktop: true,
+                          ),
                         ),
                       ),
                     ),

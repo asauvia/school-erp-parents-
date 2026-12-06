@@ -13,11 +13,7 @@ class _NavItem {
   final IconData icon;
   final String path;
 
-  const _NavItem({
-    required this.label,
-    required this.icon,
-    required this.path,
-  });
+  const _NavItem({required this.label, required this.icon, required this.path});
 }
 
 class WebResponsiveShell extends StatelessWidget {
@@ -27,16 +23,56 @@ class WebResponsiveShell extends StatelessWidget {
   static const double desktopBreakpoint = 900;
 
   static const List<_NavItem> _navItems = [
-    _NavItem(label: 'Dashboard', icon: Icons.dashboard_rounded, path: RoutePaths.dashboard),
-    _NavItem(label: 'Attendance', icon: Icons.fact_check_rounded, path: RoutePaths.attendance),
-    _NavItem(label: 'Homework', icon: Icons.assignment_rounded, path: RoutePaths.homework),
-    _NavItem(label: 'Exams & Timetable', icon: Icons.calendar_month_rounded, path: RoutePaths.exams),
-    _NavItem(label: 'Report Cards', icon: Icons.star_rounded, path: RoutePaths.marks),
-    _NavItem(label: 'Fees & Payments', icon: Icons.account_balance_wallet_rounded, path: RoutePaths.fees),
-    _NavItem(label: 'Notices', icon: Icons.campaign_rounded, path: RoutePaths.notices),
-    _NavItem(label: 'Apply Leave', icon: Icons.event_busy_rounded, path: RoutePaths.leave),
-    _NavItem(label: 'AI Assistant', icon: Icons.support_agent_rounded, path: RoutePaths.chatbot),
-    _NavItem(label: 'My Profile', icon: Icons.person_rounded, path: RoutePaths.profile),
+    _NavItem(
+      label: 'Dashboard',
+      icon: Icons.dashboard_rounded,
+      path: RoutePaths.dashboard,
+    ),
+    _NavItem(
+      label: 'Attendance',
+      icon: Icons.fact_check_rounded,
+      path: RoutePaths.attendance,
+    ),
+    _NavItem(
+      label: 'Homework',
+      icon: Icons.assignment_rounded,
+      path: RoutePaths.homework,
+    ),
+    _NavItem(
+      label: 'Exams & Timetable',
+      icon: Icons.calendar_month_rounded,
+      path: RoutePaths.exams,
+    ),
+    _NavItem(
+      label: 'Report Cards',
+      icon: Icons.star_rounded,
+      path: RoutePaths.marks,
+    ),
+    _NavItem(
+      label: 'Fees & Payments',
+      icon: Icons.account_balance_wallet_rounded,
+      path: RoutePaths.fees,
+    ),
+    _NavItem(
+      label: 'Notices',
+      icon: Icons.campaign_rounded,
+      path: RoutePaths.notices,
+    ),
+    _NavItem(
+      label: 'Apply Leave',
+      icon: Icons.event_busy_rounded,
+      path: RoutePaths.leave,
+    ),
+    _NavItem(
+      label: 'AI Assistant',
+      icon: Icons.support_agent_rounded,
+      path: RoutePaths.chatbot,
+    ),
+    _NavItem(
+      label: 'My Profile',
+      icon: Icons.person_rounded,
+      path: RoutePaths.profile,
+    ),
   ];
 
   @override
@@ -50,7 +86,9 @@ class WebResponsiveShell extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor: isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
+      backgroundColor: isDark
+          ? AppColors.backgroundDark
+          : AppColors.backgroundLight,
       body: Row(
         children: [
           // Left Navigation Sidebar
@@ -85,7 +123,11 @@ class WebResponsiveShell extends StatelessWidget {
                               color: AppColors.primary,
                               borderRadius: BorderRadius.circular(12),
                             ),
-                            child: const Icon(Icons.school_rounded, color: Colors.white, size: 28),
+                            child: const Icon(
+                              Icons.school_rounded,
+                              color: Colors.white,
+                              size: 28,
+                            ),
                           ),
                         ),
                       ),
@@ -94,8 +136,10 @@ class WebResponsiveShell extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'VidyaOne',
-                            style: AppTextStyles.titleLarge.copyWith(fontWeight: FontWeight.bold),
+                            'VidyaOne Sphere',
+                            style: AppTextStyles.titleLarge.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                           Text(
                             'Parent Portal',
@@ -134,7 +178,10 @@ class WebResponsiveShell extends StatelessWidget {
                             borderRadius: BorderRadius.circular(AppRadius.md),
                             onTap: () => context.go(item.path),
                             child: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 14,
+                                vertical: 11,
+                              ),
                               child: Row(
                                 children: [
                                   Icon(
@@ -142,17 +189,23 @@ class WebResponsiveShell extends StatelessWidget {
                                     size: 20,
                                     color: isSelected
                                         ? AppColors.primary
-                                        : (isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight),
+                                        : (isDark
+                                              ? AppColors.textSecondaryDark
+                                              : AppColors.textSecondaryLight),
                                   ),
                                   const SizedBox(width: 12),
                                   Expanded(
                                     child: Text(
                                       item.label,
                                       style: AppTextStyles.bodyMedium.copyWith(
-                                        fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                                        fontWeight: isSelected
+                                            ? FontWeight.w600
+                                            : FontWeight.w500,
                                         color: isSelected
                                             ? AppColors.primary
-                                            : (isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight),
+                                            : (isDark
+                                                  ? AppColors.textPrimaryDark
+                                                  : AppColors.textPrimaryLight),
                                       ),
                                     ),
                                   ),
@@ -169,16 +222,21 @@ class WebResponsiveShell extends StatelessWidget {
                 // Bottom User / Logout Card
                 BlocBuilder<AuthCubit, AuthState>(
                   builder: (context, authState) {
-                    if (authState is! Authenticated) return const SizedBox.shrink();
+                    if (authState is! Authenticated)
+                      return const SizedBox.shrink();
                     final user = authState.user;
                     return Container(
                       margin: const EdgeInsets.all(12),
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
+                        color: isDark
+                            ? AppColors.backgroundDark
+                            : AppColors.backgroundLight,
                         borderRadius: BorderRadius.circular(AppRadius.md),
                         border: Border.all(
-                          color: isDark ? AppColors.borderDark : AppColors.borderLight,
+                          color: isDark
+                              ? AppColors.borderDark
+                              : AppColors.borderLight,
                         ),
                       ),
                       child: Row(
@@ -194,7 +252,9 @@ class WebResponsiveShell extends StatelessWidget {
                               children: [
                                 Text(
                                   user.name,
-                                  style: AppTextStyles.labelMedium.copyWith(fontWeight: FontWeight.w600),
+                                  style: AppTextStyles.labelMedium.copyWith(
+                                    fontWeight: FontWeight.w600,
+                                  ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                 ),
@@ -210,7 +270,11 @@ class WebResponsiveShell extends StatelessWidget {
                           ),
                           IconButton(
                             tooltip: 'Logout',
-                            icon: const Icon(Icons.logout_rounded, size: 18, color: AppColors.error),
+                            icon: const Icon(
+                              Icons.logout_rounded,
+                              size: 18,
+                              color: AppColors.error,
+                            ),
                             onPressed: () => context.read<AuthCubit>().logout(),
                           ),
                         ],
@@ -228,7 +292,9 @@ class WebResponsiveShell extends StatelessWidget {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 1200),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.md,
+                  ),
                   child: child,
                 ),
               ),
