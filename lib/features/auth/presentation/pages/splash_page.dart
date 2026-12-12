@@ -27,6 +27,10 @@ class _SplashPageState extends State<SplashPage> {
   Widget build(BuildContext context) {
     return BlocListener<AuthCubit, AuthState>(
       listener: (context, state) {
+        if (Uri.base.path.contains('privacy-policy')) {
+          context.go(RoutePaths.privacyPolicy);
+          return;
+        }
         if (state is Authenticated) {
           context.go(RoutePaths.dashboard);
         } else if (state is Unauthenticated) {
