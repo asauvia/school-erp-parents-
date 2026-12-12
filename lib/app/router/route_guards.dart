@@ -10,9 +10,10 @@ class RouteGuards {
     final isLoggingIn = state.matchedLocation == RoutePaths.login;
     final isForgotPassword = state.matchedLocation == RoutePaths.forgotPassword;
     final isSplash = state.matchedLocation == RoutePaths.splash;
+    final isPrivacyPolicy = state.matchedLocation == RoutePaths.privacyPolicy;
 
     if (authState is Unauthenticated) {
-      if (isLoggingIn || isForgotPassword || isSplash) {
+      if (isLoggingIn || isForgotPassword || isSplash || isPrivacyPolicy) {
         return null;
       }
       return RoutePaths.login;

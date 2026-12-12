@@ -190,6 +190,13 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                   ),
           ),
+          const SizedBox(height: 8),
+          Center(
+            child: TextButton(
+              onPressed: () => context.push(RoutePaths.privacyPolicy),
+              child: const Text('Privacy Policy'),
+            ),
+          ),
         ],
       ),
     );

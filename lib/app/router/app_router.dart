@@ -10,6 +10,7 @@ import '../../core/widgets/web_responsive_shell.dart';
 import '../../features/auth/presentation/pages/splash_page.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/forgot_password_page.dart';
+import '../../features/legal/presentation/pages/privacy_policy_page.dart';
 import '../../features/dashboard/presentation/pages/parent_dashboard_page.dart';
 import '../../features/attendance/presentation/pages/attendance_page.dart';
 import '../../features/homework/presentation/pages/homework_page.dart';
@@ -36,6 +37,10 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: RoutePaths.forgotPassword,
       builder: (context, state) => const ForgotPasswordPage(),
+    ),
+    GoRoute(
+      path: RoutePaths.privacyPolicy,
+      builder: (context, state) => const PrivacyPolicyPage(),
     ),
     ShellRoute(
       builder: (context, state, child) => WebResponsiveShell(child: child),
