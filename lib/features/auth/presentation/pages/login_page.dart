@@ -288,7 +288,7 @@ class _LoginPageState extends State<LoginPage> {
                           ),
                           const SizedBox(width: 14),
                           Text(
-                            'VidyaOne Sphere Parents',
+                            'VidyaSphere Parents',
                             style: AppTextStyles.titleLarge.copyWith(
                               color: Colors.white,
                               fontWeight: FontWeight.bold,

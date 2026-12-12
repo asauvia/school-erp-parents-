@@ -137,7 +137,7 @@ class WebResponsiveShell extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'VidyaOne Sphere',
+                            'VidyaSphere',
                             style: AppTextStyles.titleLarge.copyWith(
                               fontWeight: FontWeight.bold,
                             ),
